@@ -1,0 +1,265 @@
+:host {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px 64px;
+}
+
+.page {
+  width: 100%;
+  max-width: 940px;
+}
+
+/* ---------- header ---------- */
+
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--accent-text);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+h1 {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.year-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.year-nav button {
+  all: unset;
+  cursor: pointer;
+  color: var(--text-dim);
+  padding: 4px 8px;
+  border-radius: 4px;
+  line-height: 1;
+  font-size: 15px;
+}
+
+.year-nav button:hover {
+  color: var(--text);
+  background: var(--surface-alt);
+}
+
+.year-nav button:focus-visible {
+  outline: 2px solid var(--accent-fill);
+  outline-offset: 2px;
+}
+
+.year-nav .year {
+  font-size: 18px;
+  font-weight: 700;
+  min-width: 4.5ch;
+  text-align: center;
+}
+
+.subtitle {
+  color: var(--text-dim);
+  font-size: 14.5px;
+  max-width: 52ch;
+  line-height: 1.5;
+}
+
+.accent-rule {
+  height: 2px;
+  margin: 18px 0 26px;
+  background: linear-gradient(90deg, var(--accent-fill) 0%, transparent 70%);
+  opacity: 0.55;
+}
+
+.error-banner {
+  font-size: 13px;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin: -10px 0 20px;
+}
+
+/* ---------- transport / stats ---------- */
+
+.transport {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.stat {
+  background: var(--surface);
+  padding: 14px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat .num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.stat .label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* ---------- arrangement / grid ---------- */
+
+.arrangement-scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.arrangement {
+  width: max-content;
+  min-width: 100%;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  padding: 3px 0;
+  border-radius: 4px;
+}
+
+.track:hover {
+  background: color-mix(in srgb, var(--surface-alt) 60%, transparent);
+}
+
+.track-label {
+  width: 88px;
+  flex: 0 0 88px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  padding-right: 8px;
+}
+
+.track-label .name {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.track-label .frac {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.cells {
+  display: flex;
+}
+
+.cell-slot {
+  width: 23px;
+  height: 23px;
+  margin-right: 3px;
+  flex: 0 0 23px;
+}
+
+.cell {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+  transition: background-color 120ms, border-color 120ms, transform 80ms;
+}
+
+.cell:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--text);
+  transform: scale(1.08);
+}
+
+.cell:focus-visible {
+  outline: 2px solid var(--accent-fill);
+  outline-offset: 1px;
+}
+
+.cell.checked {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--cell-checked-text);
+}
+
+.cell.is-today:not(.checked) {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.cell:disabled {
+  cursor: not-allowed;
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--border);
+  opacity: 0.5;
+}
+
+.cell.is-today {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--accent-fill);
+}
+
+/* ---------- footer ---------- */
+
+footer {
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+footer .note {
+  font-size: 12px;
+  color: var(--text-faint);
+  max-width: 52ch;
+  line-height: 1.5;
+  margin: 0;
+}

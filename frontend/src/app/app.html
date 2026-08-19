@@ -1,0 +1,81 @@
+<div class="page">
+  <header>
+    <div class="eyebrow">Daily session &mdash; 2&ndash;4 hours minimum</div>
+    <div class="title-row">
+      <h1>Logic Pro Practice Log</h1>
+      <div class="year-nav">
+        <button type="button" (click)="prevYear()" aria-label="Previous year">&#8592;</button>
+        <span class="year">{{ year() }}</span>
+        <button type="button" (click)="nextYear()" aria-label="Next year">&#8594;</button>
+      </div>
+    </div>
+    <p class="subtitle">
+      Show up, put in two to four focused hours with Logic Pro, hit record. Click a day once
+      it's done &mdash; the year fills in like a session reel.
+    </p>
+  </header>
+
+  <div class="accent-rule"></div>
+
+  @if (errorMsg()) {
+    <p class="error-banner">{{ errorMsg() }}</p>
+  }
+
+  <div class="transport">
+    <div class="stat">
+      <div class="num">{{ data()?.recorded ?? 0 }}</div>
+      <div class="label">Recorded</div>
+    </div>
+    <div class="stat">
+      <div class="num">{{ data()?.current_streak ?? 0 }}</div>
+      <div class="label">Current streak</div>
+    </div>
+    <div class="stat">
+      <div class="num">{{ data()?.best_streak ?? 0 }}</div>
+      <div class="label">Best streak</div>
+    </div>
+    <div class="stat">
+      <div class="num">{{ percentLabel() }}</div>
+      <div class="label">Year to date</div>
+    </div>
+  </div>
+
+  <div class="arrangement-scroll">
+    <div class="arrangement">
+      @for (track of tracks(); track track.name) {
+        <div class="track">
+          <div class="track-label">
+            <div class="name">{{ track.name }}</div>
+            <div class="frac">{{ track.fraction }}</div>
+          </div>
+          <div class="cells">
+            @for (cell of track.cells; track cell.day) {
+              <div class="cell-slot">
+                @if (cell.exists) {
+                  <button
+                    type="button"
+                    class="cell"
+                    [class.checked]="cell.checked"
+                    [class.is-today]="cell.isToday"
+                    [disabled]="cell.future"
+                    [attr.aria-pressed]="cell.checked"
+                    [attr.title]="cell.label + (cell.checked ? ' — recorded' : '')"
+                    [attr.aria-label]="cell.label + (cell.checked ? ' — recorded' : ' — not recorded')"
+                    (click)="toggle(cell)"
+                  >{{ cell.day }}</button>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <footer>
+    <p class="note">
+      Stored in Postgres via the FastAPI backend at <code>/api</code> &mdash; the log persists
+      across restarts and isn't tied to this browser.
+    </p>
+  </footer>
+</div>
